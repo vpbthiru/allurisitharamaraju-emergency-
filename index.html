@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A.S.R — Agency Safety &amp; Rescue</title>
+  <link rel="stylesheet" href="styl.css" />
+</head>
+<body>
+  <!-- Full-Screen Opening Video + Rising Gold ANDHRA PRADESH + Letter-by-Letter Mission + Continue -->
+  <div id="splash-screen" class="splash-screen" role="dialog" aria-label="A.S.R Opening Intro">
+    <video id="intro-video" class="intro-video" autoplay muted playsinline preload="auto">
+      <source src="asr-intro.mp4" type="video/mp4" />
+    </video>
+    <div class="corner-emblem-wrap" aria-hidden="true">
+      <div class="star-flare"></div>
+      <div class="star-flare s2"></div>
+      <div class="star-flare s3"></div>
+      <img src="asr-corner-emblem.png" alt="Alluri Sitharama Raju District" class="splash-corner-emblem" />
+    </div>
+
+    <div id="intro-mission" class="intro-mission" aria-live="polite">
+      <p id="intro-typed-text" class="intro-typed-text"></p>
+      <p id="intro-tagline" class="intro-tagline"></p>
+    </div>
+
+    <button id="splash-continue-btn" class="splash-continue-btn hidden" type="button">Continue →</button>
+    <button id="splash-skip-btn" class="splash-skip-btn" type="button">Skip to SOS →</button>
+  </div>
+
+  <div class="screen" role="application" aria-label="A.S.R Agency Safety and Rescue">
+    <!-- 1. Header: Logo (Top-Left) | GPS + Language + Login & Nearest Station Under (Top-Right) -->
+    <header class="app-header">
+      <div class="brand-left">
+        <img src="asr-emblem.jpg" alt="Alluri Sitharama Raju District Emblem" class="emblem-logo" />
+        <img src="asr-banner-text.png" alt="Agency Safety and Secure" class="brand-banner-img" />
+      </div>
+
+      <div class="top-right-stack">
+        <div class="top-right-controls">
+          <button id="connectivity-pill" class="status-pill online" type="button" title="Tap to test signal modes">
+            <span class="status-dot"></span>
+            <span id="connectivity-text">GPS ACTIVE • SMS BACKUP READY</span>
+          </button>
+
+          <select id="lang-select" class="lang-select" aria-label="Select Language">
+            <option value="te">🌐 తెలుగు (Telugu)</option>
+            <option value="en">🌐 English</option>
+            <option value="hi">🌐 हिन्दी (Hindi)</option>
+            <option value="or">🌐 ଓଡ଼ିଆ (Odia)</option>
+            <option value="ta">🌐 தமிழ் (Tamil)</option>
+            <option value="kn">🌐 ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">🌐 മലയാളം (Malayalam)</option>
+            <option value="mr">🌐 मराठी (Marathi)</option>
+            <option value="bn">🌐 বাংলা (Bengali)</option>
+            <option value="gu">🌐 ગુજરાતી (Gujarati)</option>
+          </select>
+
+          <button id="auth-pill-btn" class="auth-pill guest" type="button" aria-label="Login or verify profile">
+            <svg class="auth-user-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-3.33 0-8 1.67-8 5v2h16v-2c0-3.33-4.67-5-8-5z"/>
+            </svg>
+            <span id="auth-pill-text">Login</span>
+          </button>
+        </div>
+
+        <div class="station-card">
+          <div class="station-info">
+            <svg class="pin-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/>
+            </svg>
+            <span id="nearest-station-text">Nearest: Paderu Police Station (2.4 km)</span>
+          </div>
+        </div>
+
+        <!-- Glassy Right-Side Emergency Services Navigation Bar -->
+        <div class="services-nav-wrap">
+          <button id="services-nav-toggle" class="services-nav-toggle" type="button" aria-expanded="false">
+            <span>🚨 Emergency Services</span>
+            <span id="services-nav-arrow">▾</span>
+          </button>
+
+          <nav id="services-nav-panel" class="services-nav-panel hidden" aria-label="Emergency Services Navigation">
+            <div class="service-nav-item">
+              <div class="service-nav-head">
+                <img src="kidnapping-logo.png" alt="" class="service-nav-thumb" />
+                <div>
+                  <strong>1. Police Threat / Kidnapping</strong>
+                  <span class="service-helpline">Helpline: 112</span>
+                </div>
+                <a class="service-nav-call" href="tel:112">Call</a>
+              </div>
+              <ul class="service-nav-points">
+                <li>Kidnapping complaints</li>
+                <li>Police emergency assistance</li>
+                <li>Threats and criminal activities</li>
+                <li>Immediate police response</li>
+              </ul>
+            </div>
+
+            <div class="service-nav-item">
+              <div class="service-nav-head">
+                <img src="women-safety-logo.jpg" alt="" class="service-nav-thumb" />
+                <div>
+                  <strong>2. Women Safety</strong>
+                  <span class="service-helpline">Helpline: 1091 / 181</span>
+                </div>
+                <a class="service-nav-call" href="tel:1091">Call</a>
+              </div>
+              <ul class="service-nav-points">
+                <li>Women harassment complaints</li>
+                <li>Domestic violence support</li>
+                <li>Safety assistance</li>
+                <li>Emergency protection</li>
+              </ul>
+            </div>
+
+            <div class="service-nav-item">
+              <div class="service-nav-head">
+                <img src="child-protection-logo.png" alt="" class="service-nav-thumb" />
+                <div>
+                  <strong>3. Child Protection</strong>
+                  <span class="service-helpline">Helpline: 1098</span>
+                </div>
+                <a class="service-nav-call" href="tel:1098">Call</a>
+              </div>
+              <ul class="service-nav-points">
+                <li>Missing children</li>
+                <li>Child abuse complaints</li>
+                <li>Child labour protection</li>
+                <li>Children in danger</li>
+              </ul>
+            </div>
+
+            <div class="service-nav-item">
+              <div class="service-nav-head">
+                <img src="medical-logo.jpg" alt="" class="service-nav-thumb" />
+                <div>
+                  <strong>4. Medical &amp; Snakebite</strong>
+                  <span class="service-helpline">Helpline: 108</span>
+                </div>
+                <a class="service-nav-call" href="tel:108">Call</a>
+              </div>
+              <ul class="service-nav-points">
+                <li>Emergency ambulance</li>
+                <li>Snakebite emergencies</li>
+                <li>First-aid assistance</li>
+                <li>Medical emergency transport</li>
+              </ul>
+            </div>
+
+            <div class="service-nav-item">
+              <div class="service-nav-head">
+                <img src="thalli-bidda-logo.png" alt="" class="service-nav-thumb" />
+                <div>
+                  <strong>5. Thalli Bidda Express</strong>
+                  <span class="service-helpline">Helpline: 102</span>
+                </div>
+                <a class="service-nav-call" href="tel:102">Call</a>
+              </div>
+              <ul class="service-nav-points">
+                <li>Pregnant women's transport</li>
+                <li>Hospital transportation</li>
+                <li>Mother and newborn care</li>
+                <li>Maternal healthcare support</li>
+              </ul>
+            </div>
+
+            <div class="service-nav-item">
+              <div class="service-nav-head">
+                <img src="disaster-logo.jpg" alt="" class="service-nav-thumb" />
+                <div>
+                  <strong>6. Ghat &amp; Disaster Rescue</strong>
+                  <span class="service-helpline">Helpline: 1077</span>
+                </div>
+                <a class="service-nav-call" href="tel:1077">Call</a>
+              </div>
+              <ul class="service-nav-points">
+                <li>Landslide emergencies</li>
+                <li>Flood rescue assistance</li>
+                <li>Ghat road accidents</li>
+                <li>Disaster management support</li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3. 5 Oversized Full-Width Color-Coded Pill Buttons -->
+    <main class="sos-stack">
+      <!-- 1. Priority Kidnapping & Police Trigger (Instant Zero-Delay) -->
+      <button class="sos-pill police" type="button" data-cat="KIDNAP" data-tel="112" data-instant="true"
+        data-voice="కిడ్నాప్ మరియు పోలీసు సహాయం కోసం నొక్కండి. Kidnapping and police threat 112.">
+        <span class="circle-icon" aria-hidden="true">
+          <img src="kidnapping-logo.png" alt="Kidnapping and Police Threat" class="pill-logo-img" />
+        </span>
+        <span class="pill-text">
+          <strong>KIDNAPPING / POLICE THREAT</strong>
+          <span>కిడ్నాప్ &amp; పోలీసు సహాయం (112)</span>
+        </span>
+        <span class="pill-actions">
+          <a class="call-pill-btn" href="tel:112" aria-label="Call 112" title="Call 112">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+          <span class="sat-btn" role="button" tabindex="0" aria-label="Share satellite live location" title="Share Satellite Live Location">
+            <svg viewBox="0 0 24 24"><path d="M21 7.5 16.5 3l-2.1 2.1 4.5 4.5L21 7.5zM9.7 9.7 6.2 6.2 3 9.4l3.5 3.5 3.2-3.2zm4.6 4.6 3.5 3.5 3.2-3.2-3.5-3.5-3.2 3.2zM13 7l-6 6 4 4 6-6-4-4zm-9.5 8.5A4.5 4.5 0 0 0 8 20v-2a2.5 2.5 0 0 1-2.5-2.5h-2zm0-4A8.5 8.5 0 0 0 12 20v-2a6.5 6.5 0 0 1-6.5-6.5h-2z"/></svg>
+          </span>
+          <span class="audio-btn" role="button" tabindex="0" aria-label="Listen in Telugu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- 2. Women Safety -->
+      <button class="sos-pill women" type="button" data-cat="WOMEN" data-tel="1091"
+        data-voice="మహిళా రక్షణ కోసం నొక్కండి. Women safety 1091 or 181.">
+        <span class="circle-icon" aria-hidden="true">
+          <img src="women-safety-logo.jpg" alt="Women Safety" class="pill-logo-img cover" />
+        </span>
+        <span class="pill-text">
+          <strong>WOMEN SAFETY</strong>
+          <span>మహిళా రక్షణ (1091 / 181)</span>
+        </span>
+        <span class="pill-actions">
+          <a class="call-pill-btn" href="tel:112" aria-label="Call 112" title="Call 112">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+          <span class="sat-btn" role="button" tabindex="0" aria-label="Share satellite live location" title="Share Satellite Live Location">
+            <svg viewBox="0 0 24 24"><path d="M21 7.5 16.5 3l-2.1 2.1 4.5 4.5L21 7.5zM9.7 9.7 6.2 6.2 3 9.4l3.5 3.5 3.2-3.2zm4.6 4.6 3.5 3.5 3.2-3.2-3.5-3.5-3.2 3.2zM13 7l-6 6 4 4 6-6-4-4zm-9.5 8.5A4.5 4.5 0 0 0 8 20v-2a2.5 2.5 0 0 1-2.5-2.5h-2zm0-4A8.5 8.5 0 0 0 12 20v-2a6.5 6.5 0 0 1-6.5-6.5h-2z"/></svg>
+          </span>
+          <span class="audio-btn" role="button" tabindex="0" aria-label="Listen in Telugu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- 3. Child Kidnap & Protection -->
+      <button class="sos-pill child" type="button" data-cat="CHILD" data-tel="1098" data-instant="true"
+        data-voice="బాలల రక్షణ కోసం నొక్కండి. Child kidnap and protection 1098.">
+        <span class="circle-icon" aria-hidden="true">
+          <img src="child-protection-logo.png" alt="Child Kidnap and Protection" class="pill-logo-img cover" />
+        </span>
+        <span class="pill-text">
+          <strong>CHILD KIDNAP &amp; PROTECTION</strong>
+          <span>బాలల రక్షణ (1098)</span>
+        </span>
+        <span class="pill-actions">
+          <a class="call-pill-btn" href="tel:112" aria-label="Call 112" title="Call 112">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+          <span class="sat-btn" role="button" tabindex="0" aria-label="Share satellite live location" title="Share Satellite Live Location">
+            <svg viewBox="0 0 24 24"><path d="M21 7.5 16.5 3l-2.1 2.1 4.5 4.5L21 7.5zM9.7 9.7 6.2 6.2 3 9.4l3.5 3.5 3.2-3.2zm4.6 4.6 3.5 3.5 3.2-3.2-3.5-3.5-3.2 3.2zM13 7l-6 6 4 4 6-6-4-4zm-9.5 8.5A4.5 4.5 0 0 0 8 20v-2a2.5 2.5 0 0 1-2.5-2.5h-2zm0-4A8.5 8.5 0 0 0 12 20v-2a6.5 6.5 0 0 1-6.5-6.5h-2z"/></svg>
+          </span>
+          <span class="audio-btn" role="button" tabindex="0" aria-label="Listen in Telugu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- 4. Medical & Snakebite -->
+      <button class="sos-pill medical" type="button" data-cat="MEDICAL" data-tel="108"
+        data-voice="వైద్య సహాయం మరియు పాముకాటు కోసం నొక్కండి. Medical and snakebite 108.">
+        <span class="circle-icon" aria-hidden="true">
+          <img src="medical-logo.jpg" alt="Medical and Snakebite" class="pill-logo-img cover" />
+        </span>
+        <span class="pill-text">
+          <strong>MEDICAL &amp; SNAKEBITE</strong>
+          <span>వైద్య సహాయం (108)</span>
+        </span>
+        <span class="pill-actions">
+          <a class="call-pill-btn" href="tel:112" aria-label="Call 112" title="Call 112">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+          <span class="sat-btn" role="button" tabindex="0" aria-label="Share satellite live location" title="Share Satellite Live Location">
+            <svg viewBox="0 0 24 24"><path d="M21 7.5 16.5 3l-2.1 2.1 4.5 4.5L21 7.5zM9.7 9.7 6.2 6.2 3 9.4l3.5 3.5 3.2-3.2zm4.6 4.6 3.5 3.5 3.2-3.2-3.5-3.5-3.2 3.2zM13 7l-6 6 4 4 6-6-4-4zm-9.5 8.5A4.5 4.5 0 0 0 8 20v-2a2.5 2.5 0 0 1-2.5-2.5h-2zm0-4A8.5 8.5 0 0 0 12 20v-2a6.5 6.5 0 0 1-6.5-6.5h-2z"/></svg>
+          </span>
+          <span class="audio-btn" role="button" tabindex="0" aria-label="Listen in Telugu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- 5. Thalli Bidda Express (102 - Pregnant Women & Newborn) -->
+      <button class="sos-pill maternal" type="button" data-cat="THALLI_BIDDA" data-tel="102"
+        data-voice="గర్భిణీ స్త్రీలు మరియు నవజాత శిశువుల కోసం తల్లి బిడ్డ ఎక్స్‌ప్రెస్ 102 సహాయం. Thalli Bidda Express 102 for pregnant women and newborn babies.">
+        <span class="circle-icon" aria-hidden="true">
+          <img src="thalli-bidda-logo.png" alt="Thalli Bidda Express" class="pill-logo-img" />
+        </span>
+        <span class="pill-text">
+          <strong>THALLI BIDDA EXPRESS (102)</strong>
+          <span>తల్లి బిడ్డ ఎక్స్‌ప్రెస్ • గర్భిణీ &amp; నవజాత శిశువు</span>
+        </span>
+        <span class="pill-actions">
+          <a class="call-pill-btn" href="tel:112" aria-label="Call 112" title="Call 112">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+          <span class="sat-btn" role="button" tabindex="0" aria-label="Share satellite live location" title="Share Satellite Live Location">
+            <svg viewBox="0 0 24 24"><path d="M21 7.5 16.5 3l-2.1 2.1 4.5 4.5L21 7.5zM9.7 9.7 6.2 6.2 3 9.4l3.5 3.5 3.2-3.2zm4.6 4.6 3.5 3.5 3.2-3.2-3.5-3.5-3.2 3.2zM13 7l-6 6 4 4 6-6-4-4zm-9.5 8.5A4.5 4.5 0 0 0 8 20v-2a2.5 2.5 0 0 1-2.5-2.5h-2zm0-4A8.5 8.5 0 0 0 12 20v-2a6.5 6.5 0 0 1-6.5-6.5h-2z"/></svg>
+          </span>
+          <span class="audio-btn" role="button" tabindex="0" aria-label="Listen in Telugu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+        </span>
+      </button>
+
+      <!-- 6. Ghat & Disaster Rescue -->
+      <button class="sos-pill disaster" type="button" data-cat="DISASTER" data-tel="1077"
+        data-voice="విపత్తు మరియు అటవీ సహాయం కోసం నొక్కండి. Ghat and disaster rescue 1077.">
+        <span class="circle-icon" aria-hidden="true">
+          <img src="disaster-logo.jpg" alt="Ghat and Disaster Rescue" class="pill-logo-img cover" />
+        </span>
+        <span class="pill-text">
+          <strong>GHAT &amp; DISASTER RESCUE</strong>
+          <span>విపత్తు &amp; అటవీ సహాయం (1077)</span>
+        </span>
+        <span class="pill-actions">
+          <a class="call-pill-btn" href="tel:112" aria-label="Call 112" title="Call 112">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
+          </a>
+          <span class="sat-btn" role="button" tabindex="0" aria-label="Share satellite live location" title="Share Satellite Live Location">
+            <svg viewBox="0 0 24 24"><path d="M21 7.5 16.5 3l-2.1 2.1 4.5 4.5L21 7.5zM9.7 9.7 6.2 6.2 3 9.4l3.5 3.5 3.2-3.2zm4.6 4.6 3.5 3.5 3.2-3.2-3.5-3.5-3.2 3.2zM13 7l-6 6 4 4 6-6-4-4zm-9.5 8.5A4.5 4.5 0 0 0 8 20v-2a2.5 2.5 0 0 1-2.5-2.5h-2zm0-4A8.5 8.5 0 0 0 12 20v-2a6.5 6.5 0 0 1-6.5-6.5h-2z"/></svg>
+          </span>
+          <span class="audio-btn" role="button" tabindex="0" aria-label="Listen in Telugu">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          </span>
+        </span>
+      </button>
+    </main>
+
+    <!-- 4. Bottom Silent Voice & Live Beacon Controls -->
+    <footer class="bottom-actions">
+      <button id="voice-hold-btn" class="voice-pill-btn" type="button">
+        <span class="mic-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/>
+          </svg>
+        </span>
+        <span id="voice-btn-label">Hold to Speak (Telugu / Local Dialect)</span>
+      </button>
+
+      <button id="share-loc-btn" class="share-outline-btn" type="button">
+        <span>Share Live Location</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 0 0 21 5a3 3 0 1 0-5.91.7l-7.05 4.11A2.99 2.99 0 0 0 3 12a3 3 0 0 0 5.04 2.19l7.12 4.16c-.05.21-.08.43-.08.65a3 3 0 1 0 2.92-2.92z"/>
+        </svg>
+      </button>
+
+      <!-- App Utilization & Usage Instructions -->
+      <section class="usage-guide" aria-label="How to use this app">
+        <p class="usage-title">ℹ️ For All 22 ASR Mandals &amp; Tourists • వినియోగ సూచనలు</p>
+        <ul class="usage-list">
+          <li><strong>1-Tap SOS:</strong> Press any colored button for instant 112 / 1091 / 1098 / 108 / 102 / 1077 help (tap 🔊 for Telugu voice).</li>
+          <li><strong>No Internet?</strong> Auto-sends an offline GPS SMS beacon to the nearest mandal station.</li>
+          <li><strong>Voice &amp; Location:</strong> Hold Mic for 5s to record vehicle/landmark; tap Sign In (top-right) to save your blood group &amp; family contact.</li>
+        </ul>
+      </section>
+    </footer>
+
+    <!-- Live Silent Beacon / Dispatch Toast -->
+    <div id="feedback-toast" class="feedback-toast hidden" role="status"></div>
+
+    <!-- Non-Blocking Quick Auth / Verification Modal -->
+    <div id="auth-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="auth-modal-card">
+        <div class="auth-modal-head">
+          <h2 id="auth-modal-title">Quick Citizen / Tourist Verification</h2>
+          <button id="auth-close-btn" class="auth-close-btn" type="button" aria-label="Close">✕</button>
+        </div>
+        <p class="auth-hint">Saved offline on your device &amp; attached to SOS alerts (SOS buttons always work without login).</p>
+        <form id="auth-form" class="auth-form">
+          <label>
+            Name / పేరు
+            <input id="auth-name" type="text" placeholder="e.g. Lakshmi / Ravi" required />
+          </label>
+          <label>
+            Mobile Number / ఫోన్ నంబర్
+            <input id="auth-phone" type="tel" placeholder="+91 98480..." required />
+          </label>
+          <div class="auth-row">
+            <label>
+              User Type
+              <select id="auth-role">
+                <option value="LOCAL">Local (22 Mandals)</option>
+                <option value="TOURIST">Tourist / Visitor</option>
+              </select>
+            </label>
+            <label>
+              Blood Group
+              <select id="auth-bg">
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            Emergency Family Contact
+            <input id="auth-family" type="tel" placeholder="Family phone number" />
+          </label>
+          <div class="auth-actions">
+            <button type="submit" class="auth-save-btn">Verify &amp; Save Offline</button>
+            <button id="auth-logout-btn" type="button" class="auth-logout-btn hidden">Sign Out</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Satellite Live Location Share Modal (Saved Contact or Unknown Number) -->
+    <div id="sat-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="sat-modal-title">
+      <div class="auth-modal-card">
+        <div class="auth-modal-head">
+          <h2 id="sat-modal-title">🛰️ Satellite Live Location Share</h2>
+          <button id="sat-close-btn" class="auth-close-btn" type="button" aria-label="Close">✕</button>
+        </div>
+        <p id="sat-coords-preview" class="sat-preview">GPS Lock: 18.0812, 82.6624 • PADERU</p>
+
+        <label class="sat-mandal-picker">
+          If GPS is off/inaccurate, pick your Mandal:
+          <select id="sat-mandal-override"></select>
+        </label>
+
+        <div class="sat-section">
+          <button id="sat-send-saved-btn" class="sat-saved-btn" type="button">
+            👨‍👩‍👧 SMS to Saved Family Contact
+          </button>
+          <button id="sat-wa-saved-btn" class="sat-wa-btn sat-wa-full" type="button">
+            💬 Fast WhatsApp (Saved Contact / Pick Chat)
+          </button>
+        </div>
+
+        <div class="sat-divider">OR SEND TO UNKNOWN / NEW NUMBER</div>
+
+        <form id="sat-unknown-form" class="auth-form">
+          <label>
+            Unknown / Bystander / Officer Number
+            <input id="sat-unknown-phone" type="tel" placeholder="Enter any 10-digit number..." required />
+          </label>
+          <div class="auth-actions">
+            <button type="submit" class="auth-save-btn">📩 Send Satellite SMS</button>
+            <button id="sat-whatsapp-btn" type="button" class="sat-wa-btn">WhatsApp</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Surrounding Police Stations & Emergency Connect Modal -->
+    <div id="connect-modal" class="auth-modal hidden" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
+      <div class="auth-modal-card">
+        <div class="auth-modal-head">
+          <h2 id="connect-modal-title">🚓 Connecting Surrounding Stations...</h2>
+          <button id="connect-close-btn" class="auth-close-btn" type="button" aria-label="Close">✕</button>
+        </div>
+        <p id="connect-status-msg" class="sat-preview">GPS Locked • Connecting nearest station...</p>
+        <div id="connect-station-list" class="dir-cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
